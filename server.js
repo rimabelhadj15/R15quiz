@@ -186,6 +186,7 @@ io.on("connection", (socket) => {
         if (room.timer) clearTimeout(room.timer);
         rooms.delete(pin);
       } else if (room.players.delete(socket.id)) {
+        room.answers.delete(socket.id);
         io.to(room.hostId).emit("host:players", [...room.players.values()].map((p) => p.name));
       }
     }
