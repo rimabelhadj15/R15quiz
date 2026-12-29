@@ -47,6 +47,7 @@ function startPlayerTimer(seconds) {
 }
 function submitAnswer(optionId, button) {
   if (button.disabled) return;
+  lastSelectedOptionId = optionId;
   $("player-answer-options").querySelectorAll("button").forEach((b) => { b.disabled = true; b.classList.remove("selected"); });
   button.classList.add("selected");
   socket.emit("player:answer", { pin, optionId }, (result) => {
@@ -62,7 +63,7 @@ socket.on("player:results", (result) => {
   const myRank = result.leaderboard.findIndex((p) => p.name === playerName);
   const player = result.leaderboard.find((p) => p.name === playerName);
   latestScore = player ? player.score : latestScore;
-  $("player-result-title").textContent = "Answer revealed";
+  $("player-result-title").textContent = isCorrect ? "That’s correct!" : "Not quite!";
   $("player-result-copy").textContent = "The correct answer was: " + (myAnswer ? myAnswer.text : "—");
   $("player-result-stats").innerHTML = '<div><strong>' + result.answered + '/' + result.total + '</strong><span>ANSWERED</span></div><div><strong>' + (myRank >= 0 ? "#" + (myRank+1) : "—") + '</strong><span>YOUR RANK</span></div>';
   $("player-score").textContent = latestScore.toLocaleString() + " pts";
