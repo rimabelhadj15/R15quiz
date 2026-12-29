@@ -2,6 +2,7 @@ const express = require("express");
 const http = require("http");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 const { Server } = require("socket.io");
 
 const app = express();
@@ -13,6 +14,11 @@ const QUIZ_DIR = path.join(__dirname, "quizzes");
 fs.mkdirSync(QUIZ_DIR, { recursive: true });
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/api/network", (_req, res) => {
+  const addresses = Object.values(os.networkInterfaces()).flat().filter((item) => item && item.family === "IPv4" && !item.internal).map((item) => item.address);
+  const preferred = addresses.find((ip) => ip === "192.168.137.1") || addresses.find((ip) => /^192\\.168\\./.test(ip)) || addresses[0] || null;
+  res.json({ address: preferred, addresses });
+});
 app.get("/play", (_req, res) => res.sendFile(path.join(__dirname, "public", "player.html")));
 app.get("/api/quizzes", (_req, res) => {
   const quizzes = fs.readdirSync(QUIZ_DIR).filter((f) => f.endsWith(".json")).map((file) => {
