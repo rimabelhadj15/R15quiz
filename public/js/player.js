@@ -5,6 +5,7 @@ let playerName = "";
 let timerInterval = null;
 let secondsLeft = 20;
 let latestScore = 0;
+let lastSelectedOptionId = null;
 function showScreen(id) {
   ["join-screen","waiting-screen","question-screen","player-results-screen","player-final-screen"].forEach((key) => $(key).classList.toggle("hidden", key !== id));
 }
@@ -21,7 +22,7 @@ $("join-form").addEventListener("submit", (event) => {
   });
 });
 socket.on("player:question", (q) => {
-  clearInterval(timerInterval); showScreen("question-screen");
+  clearInterval(timerInterval); lastSelectedOptionId = null; showScreen("question-screen");
   $("player-question-number").textContent = "QUESTION " + (q.index + 1) + " / " + q.total;
   $("player-question-text").textContent = q.text;
   $("answer-status").textContent = "Choose your answer";
@@ -57,7 +58,7 @@ socket.on("player:results", (result) => {
   clearInterval(timerInterval); showScreen("player-results-screen");
   const correct = result.correctAnswer;
   const myAnswer = result.distribution.find((item) => item.id === correct);
-  const isCorrect = !!myAnswer;
+  const isCorrect = lastSelectedOptionId === result.correctAnswer;
   const myRank = result.leaderboard.findIndex((p) => p.name === playerName);
   const player = result.leaderboard.find((p) => p.name === playerName);
   latestScore = player ? player.score : latestScore;
