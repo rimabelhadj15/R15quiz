@@ -134,7 +134,7 @@ io.on("connection", (socket) => {
     const room = rooms.get(String(pin || "").trim());
     const cleanName = String(name || "").trim().slice(0, 20);
     if (!room) return reply({ error: "Room not found. Check the PIN with your host." });
-    if (!cleanName) return reply({ error: "Enter your name first." });
+    if (!cleanName) return reply({ error: "Enter your name first." });\n    if ([...room.players.values()].some((p) => p.name.toLowerCase() === cleanName.toLowerCase())) return reply({ error: "That nickname is already taken in this room." });
     if (room.phase !== "lobby" && room.phase !== "question") return reply({ error: "This game has already finished." });
     if (room.phase === "question") return reply({ error: "This question has already started. Ask the host before joining." });
     room.players.set(socket.id, { name: cleanName, score: 0, correct: 0 });
