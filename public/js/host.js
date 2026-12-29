@@ -79,7 +79,10 @@ async function createRoom(quizId) {
     currentPin = result.pin;
     $("game-title").textContent = result.title;
     $("room-pin").textContent = result.pin;
-    $("join-address").textContent = location.origin + "/play";
+    $("join-address").textContent = "Finding this PC's hotspot address…";
+    fetch("/api/network").then((r) => r.json()).then((network) => {
+      $("join-address").textContent = network.address ? "http://" + network.address + ":3000/play" : "Check ipconfig on the host PC, then open its IPv4 address with :3000/play";
+    }).catch(() => { $("join-address").textContent = "Use the PC's IPv4 address with :3000/play"; });
     $("lobby-area").classList.remove("hidden");
     ["question-area","results-area","final-area"].forEach((id) => $(id).classList.add("hidden"));
     $("player-list").innerHTML = '<span class="empty-players">Waiting for the first player…</span>';
