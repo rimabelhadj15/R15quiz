@@ -1,0 +1,75 @@
+{
+  "title": "R15quiz Demo",
+  "description": "A short sample quiz to test your first local game.",
+  "questions": [
+    {
+      "text": "Which planet is known as the Red Planet?",
+      "seconds": 20,
+      "options": [
+        {
+          "id": "a",
+          "text": "Venus"
+        },
+        {
+          "id": "b",
+          "text": "Mars"
+        },
+        {
+          "id": "c",
+          "text": "Jupiter"
+        },
+        {
+          "id": "d",
+          "text": "Mercury"
+        }
+      ],
+      "correctAnswer": "b"
+    },
+    {
+      "text": "What does HTML mainly describe?",
+      "seconds": 20,
+      "options": [
+        {
+          "id": "a",
+          "text": "The structure of a web page"
+        },
+        {
+          "id": "b",
+          "text": "A database server"
+        },
+        {
+          "id": "c",
+          "text": "A Wi-Fi connection"
+        },
+        {
+          "id": "d",
+          "text": "An operating system"
+        }
+      ],
+      "correctAnswer": "a"
+    },
+    {
+      "text": "How many sides does a hexagon have?",
+      "seconds": 15,
+      "options": [
+        {
+          "id": "a",
+          "text": "Five"
+        },
+        {
+          "id": "b",
+          "text": "Seven"
+        },
+        {
+          "id": "c",
+          "text": "Six"
+        },
+        {
+          "id": "d",
+          "text": "Eight"
+        }
+      ],
+      "correctAnswer": "c"
+    }
+  ]
+}
