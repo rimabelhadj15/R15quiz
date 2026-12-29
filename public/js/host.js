@@ -35,7 +35,7 @@ function makeQuestionCard(number) {
   const options = card.querySelector(".options-editor");
   ["Option 1","Option 2","Option 3","Option 4"].forEach((label, index) => {
     const row = document.createElement("label"); row.className = "option-editor";
-    row.innerHTML = '<input type="radio" name="correct-' + number + '" value="' + index + '"' + (index === 0 ? " checked" : "") + '><input type="text" maxlength="100" placeholder="' + label + '" required><small>' + String.fromCharCode(65 + index) + '</small>';
+    row.innerHTML = '<input type="radio" name="correct-' + number + '" value="' + index + '"' + (index === 0 ? " checked" : "") + '><input type="text" maxlength="100" placeholder="' + label + '"><small>' + String.fromCharCode(65 + index) + '</small>';
     options.appendChild(row);
   });
   card.querySelector(".remove-question").addEventListener("click", () => { if ($$(".question-editor-card").length === 1) return toast("Keep at least one question.", true); card.remove(); renumberQuestions(); });
