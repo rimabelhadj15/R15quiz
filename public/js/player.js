@@ -6,6 +6,8 @@ let timerInterval = null;
 let secondsLeft = 20;
 let latestScore = 0;
 let lastSelectedOptionId = null;
+const presetPin = new URLSearchParams(window.location.search).get("pin");
+if (presetPin && /^\d{6}$/.test(presetPin)) $("pin-input").value = presetPin;
 function showScreen(id) {
   ["join-screen","waiting-screen","question-screen","player-results-screen","player-final-screen"].forEach((key) => $(key).classList.toggle("hidden", key !== id));
 }
