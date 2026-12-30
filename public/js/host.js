@@ -77,9 +77,10 @@ async function createRoom(quizId) {
   socket.emit("host:create-room", { quizId }, (result) => {
     if (result.error) return toast(result.error, true);
     currentPin = result.pin;
+    $("host-play-link").href = "/play?pin=" + encodeURIComponent(result.pin);
     $("game-title").textContent = result.title;
     $("room-pin").textContent = result.pin;
-    $("join-address").textContent = "Finding this PC's hotspot address…";
+    $("join-address").textContent = "Finding this device's hotspot address…";
     fetch("/api/network").then((r) => r.json()).then((network) => {
       $("join-address").textContent = network.address ? "http://" + network.address + ":3000/play" : "Check ipconfig on the host PC, then open its IPv4 address with :3000/play";
     }).catch(() => { $("join-address").textContent = "Use the PC's IPv4 address with :3000/play"; });
