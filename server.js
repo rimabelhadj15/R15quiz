@@ -196,6 +196,6 @@ io.on("connection", (socket) => {
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log("\nR15quiz is running!");
-  console.log(`Open on this PC: http://localhost:${PORT}`);
+  console.log(`Open on this device: http://127.0.0.1:${PORT}`);
   console.log("Players connect to the PC hotspot, then open the hotspot address on port " + PORT + ".\n");
 });
