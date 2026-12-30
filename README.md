@@ -2,72 +2,76 @@
 
 **Create quizzes. Bring the whole room into the game.**
 
-R15quiz is a lightweight, self-hosted quiz game for classrooms. Your Windows PC runs the server and creates a Wi-Fi hotspot. Players connect their phones to that hotspot and open the local player page.
+R15quiz is a free, self-hosted quiz game for classrooms. The same project supports a Windows PC host and an Android phone host. Players connect to the host device's Wi-Fi hotspot and join in their browser.
 
-## The important part: it works without internet during the game
+## Offline gameplay
 
-- The host PC runs the Node.js server.
-- Phones connect to the PC's Windows Mobile Hotspot.
-- The host and players communicate over the local Wi-Fi network.
+- The host device runs the Node.js server.
+- Players connect to the host device's hotspot or the same local Wi-Fi network.
 - Questions, answers, timers and scores stay on the local network.
-- No cloud account, external API or internet connection is used by the game.
+- No cloud account, paid service or internet connection is used during a game.
+- Quizzes are saved as JSON files in the project's `quizzes/` folder and remain after the server is stopped.
 
-The first `npm install` needs internet to download the two server packages. After that, the quiz can run offline. The browser files and Socket.IO client are served by your PC.
+The first dependency installation needs internet once. After that, hosting and playing on the local network works offline.
 
-## Requirements
+## Windows PC setup
 
-- Windows 10 PC
-- Node.js LTS installed
-- VS Code (optional, for editing)
+Requirements: Windows 10/11 and Node.js LTS.
 
-## First-time setup
-
-1. Install Node.js LTS from https://nodejs.org/ if it is not already installed.
-2. Open the R15quiz folder in VS Code.
-3. Open Terminal → New Terminal.
-4. Run `npm install`.
-5. Double-click `start.bat`, or run `npm start` in the terminal.
-6. On the PC, open **http://localhost:3000**.
-
-You only need to install the packages once. Do not close the server terminal while a game is running.
-
-## Start a classroom game
-
-1. On Windows, turn on **Mobile hotspot** in Settings → Network & Internet → Mobile hotspot.
-2. Start R15quiz on the PC.
-3. Open **http://localhost:3000** on the PC.
-4. Create a quiz or select the included R15quiz Demo.
-5. Share the six-digit PIN with the class.
+1. Install Node.js LTS if it is not already installed.
+2. Open the project folder and run `npm install` once (or let `start.bat` do it).
+3. Turn on Windows Mobile Hotspot if players will connect directly to the PC.
+4. Double-click `start.bat`.
+5. Open `http://localhost:3000` on the PC.
 6. Players connect to the PC hotspot and open the local address shown on the host screen, followed by `/play`.
-7. Start the game when everyone has joined.
 
-### Finding the phone address
+Keep the terminal window open during the game.
 
-R15quiz tries to detect the PC's local IPv4 address automatically. If the shown address does not work, open Command Prompt and run:
+## Android phone setup
 
-```bat
-ipconfig
-```
+The phone runs the server through Termux. The browser is used for the host dashboard and the players' screens.
 
-Find the **Wireless LAN adapter Local Area Connection*** used by Mobile Hotspot and check its IPv4 address. On many Windows 10 setups it is `192.168.137.1`, but use the address shown on your PC rather than assuming it.
+1. Install Termux from its official F-Droid or GitHub distribution. Avoid unofficial repackaged copies.
+2. Open Termux and install Node.js:
+   ```sh
+   pkg update
+   pkg install nodejs
+   ```
+3. Get the R15quiz project onto the phone (for example, download the repository ZIP and extract it, or clone it using Git).
+4. In Termux, change directory into the extracted `R15quiz` project folder.
+5. Install the project dependencies once:
+   ```sh
+   npm install
+   ```
+6. Turn on the phone's Wi-Fi hotspot. Keep mobile data/internet off if you want a fully offline game.
+7. Start the server:
+   ```sh
+   bash start.sh
+   ```
+8. On the host phone, open `http://127.0.0.1:3000` in the browser.
+9. Players connect to the phone's hotspot and open the local address shown on the host dashboard, followed by `/play`.
 
-If phones cannot open the page, check that:
-- The phone is connected to the PC hotspot, not another Wi-Fi network.
-- The R15quiz server is still running.
-- Windows Firewall allows Node.js on **Private networks**.
-- The hotspot allows connected devices to communicate with the PC.
+Keep Termux running while the game is active. Android may pause background apps, so keep Termux available and do not force-stop it.
+
+## Host plays too
+
+After creating a room, use **Join this quiz as a player** on the host dashboard. It opens the player screen with the room PIN filled in. Enter a nickname and join before starting the game. Keep the host dashboard open in its original tab to control the questions.
+
+## Saved quizzes and backups
+
+Quizzes are stored in the `quizzes/` folder on whichever device runs the server. Copy that folder to back up or transfer your quizzes. A quiz saved on the PC is not automatically copied to the phone, and vice versa.
 
 ## Current features
 
-- Create and save quizzes locally as JSON files.
+- Create and save quizzes locally.
 - 2–4 answer options per question.
 - Per-question timer.
 - Six-digit room PIN.
-- Live player list.
+- Live player list and answer progress.
 - Locked player answers.
-- Live answer count and answer distribution.
 - Correct-answer reveal and leaderboard.
-- Mobile-friendly player interface.
+- Host can also join as a player from a second browser tab.
+- Responsive player interface for phones.
 
 ## Project structure
 
@@ -81,12 +85,13 @@ R15quiz/
 │   ├── index.html
 │   └── player.html
 ├── server.js
-├── package.json
-└── start.bat
+├── start.bat            # Windows launcher
+└── start.sh             # Android / Termux launcher
 ```
 
-## Notes
+## Troubleshooting
 
-- GitHub stores the source code; it does not host the live game.
-- GitHub Pages is not used for the live quiz because this project needs a local Node.js server.
-- Keep the server window open during play.
+- If players cannot connect, confirm they joined the host's hotspot and the server is still running.
+- On Windows, allow Node.js through Windows Firewall on private networks.
+- On Android, check that the phone hotspot allows connected devices to communicate with the host.
+- The local address can vary by phone and hotspot configuration. Use the address displayed by R15quiz rather than assuming a fixed IP.
